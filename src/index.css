@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-motozee-yellow: #F5C400;
+  --color-motozee-yellow-hover: #E0B200;
+  --color-motozee-yellow-dark: #C89B00;
+  --color-motozee-dark: #0A0B0D;
+  --color-motozee-charcoal: #141619;
+  --color-motozee-light: #F5F5F5;
+  --color-motozee-card: #EAEAEA;
+}
+
+@layer base {
+  html, body {
+    font-family: var(--font-sans);
+    background-color: #0A0B0D;
+    color: #FFFFFF;
+    overflow-x: clip;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Custom subtle range card slant echoing Motozee's // speed mark on sm+ screens */
+@media (min-width: 640px) {
+  .range-card-slant {
+    transform: skewX(-4deg);
+    transform-origin: center;
+  }
+
+  .range-card-unslant {
+    transform: skewX(4deg);
+  }
+}
+
+/* Smooth GPU-accelerated parallax containers */
+.parallax-media {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parallax-media {
+    will-change: auto;
+    transform: none !important;
+  }
+}
