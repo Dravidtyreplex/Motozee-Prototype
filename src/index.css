@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --color-motozee-yellow: #F5C400;
   --color-motozee-yellow-hover: #E0B200;
-  --color-motozee-yellow-dark: #C89B00;
+  --color-motozee-yellow-dark: #F5B400;
   --color-motozee-dark: #0A0B0D;
   --color-motozee-charcoal: #141619;
   --color-motozee-light: #F5F5F5;
@@ -15,8 +15,8 @@
 @layer base {
   html, body {
     font-family: var(--font-sans);
-    background-color: #0A0B0D;
-    color: #FFFFFF;
+    background-color: #FAFAFA;
+    color: #0E1013;
     overflow-x: clip;
   }
 
@@ -65,4 +65,26 @@
     will-change: auto;
     transform: none !important;
   }
+  .animate-motozee-marquee {
+    animation: none !important;
+  }
+}
+
+@keyframes motozee-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-motozee-marquee {
+  display: flex;
+  width: max-content;
+  animation: motozee-marquee 28s linear infinite;
+}
+
+.animate-motozee-marquee:hover {
+  animation-play-state: paused;
 }

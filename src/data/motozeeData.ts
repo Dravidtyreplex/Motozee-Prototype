@@ -75,16 +75,16 @@ export interface VideoItem {
 
 export const HERO_IMAGE = '/src/assets/images/hero_sports_wheel_1795691728945.jpg';
 export const WET_TYRE_IMAGE = '/src/assets/images/wet_tyre_macro_1795691733803.jpg';
-export const EXPERIENCE_STORE_IMAGE = '/src/assets/images/motozee_store_exterior_1795691735598.jpg';
+export const EXPERIENCE_STORE_IMAGE = '/src/assets/images/store_gurugram_flagship.jpg';
 export const ALIGNMENT_SERVICE_IMAGE = '/src/assets/images/precision_wheel_alignment_1795691736421.jpg';
 export const SCENIC_ROAD_IMAGE = '/src/assets/images/scenic_mountain_road_1795691741574.jpg';
 
 // Dedicated Store Interior & Architectural Gallery Images
-export const STORE_LOUNGE_IMAGE = '/src/assets/images/store_interior_lounge_1795696327814.jpg';
+export const STORE_LOUNGE_IMAGE = '/src/assets/images/store_gurugram_lounge.jpg';
 export const STORE_ALLOY_WALL_IMAGE = '/src/assets/images/store_alloy_wall_1795696319763.jpg';
-export const STORE_TYRE_GALLERY_IMAGE = '/src/assets/images/store_tyre_gallery_1795696319301.jpg';
-export const STORE_SERVICE_BAYS_IMAGE = '/src/assets/images/store_service_bays_1795696322102.jpg';
-export const STORE_RECEPTION_IMAGE = '/src/assets/images/store_reception_desk_1795696321096.jpg';
+export const STORE_TYRE_GALLERY_IMAGE = '/src/assets/images/store_gurugram_inventory.jpg';
+export const STORE_SERVICE_BAYS_IMAGE = '/src/assets/images/store_gurugram_machines.jpg';
+export const STORE_RECEPTION_IMAGE = '/src/assets/images/store_gurugram_reception.jpg';
 export const VIDEO_SERVICE_BAY_IMAGE = '/src/assets/images/video_service_bay_1795691742178.jpg';
 
 export const STORE_GALLERY_PHOTOS: StoreGalleryPhoto[] = [
@@ -104,7 +104,7 @@ export const STORE_GALLERY_PHOTOS: StoreGalleryPhoto[] = [
     caption:
       'Immediate digital check-in with dedicated Motozee service advisors, transparent upfront estimates, and live bay tracking.',
     image: STORE_RECEPTION_IMAGE,
-    location: 'Gurugram · Sector 29',
+    location: 'Gurugram · Sector 70',
   },
   {
     id: 'espresso-lounge',
@@ -131,7 +131,7 @@ export const STORE_GALLERY_PHOTOS: StoreGalleryPhoto[] = [
     caption:
       'Inspect wet-grip sipes, shoulder block stiffness, and acoustic foam liners side-by-side across Michelin, Pirelli, Continental, and Yokohama.',
     image: STORE_TYRE_GALLERY_IMAGE,
-    location: 'Gurugram · Sector 29',
+    location: 'Gurugram · Sector 70',
   },
   {
     id: 'forged-alloy-wall',
@@ -140,43 +140,43 @@ export const STORE_GALLERY_PHOTOS: StoreGalleryPhoto[] = [
     caption:
       'Compare satin black, gunmetal, and diamond-cut alloy weights and offsets under gallery spotlights before fitting on your car.',
     image: STORE_ALLOY_WALL_IMAGE,
-    location: 'Bengaluru · Koramangala',
+    location: 'Bengaluru · Attibele',
   },
   {
     id: 'optical-alignment-bay',
-    title: '3D Optical Alignment & Telemetry Bay',
+    title: 'Trained Technicians',
     space: 'Precision Bays',
     caption:
-      'Sub-millimeter camber, caster, and toe calibration verified on live telemetry monitors with before-and-after digital certificates.',
-    image: VIDEO_SERVICE_BAY_IMAGE,
+      'Certified Motozee technicians running sub-millimeter 3D calibration and digital diagnostics on every vehicle.',
+    image: '/src/assets/images/store_gurugram_technicians.jpg',
     location: 'All Motozee Stores',
   },
   {
     id: 'gurugram-exterior',
-    title: 'Gurugram Sector 29 Flagship',
+    title: 'Gurugram Badshahpur Flagship',
     space: 'Exteriors',
     caption:
       'Our Leisure Valley Road flagship featuring 6 dedicated service bays, climate-controlled lounge, and express 30-minute fitment lane.',
-    image: '/src/assets/images/store_gurugram_1795691737133.jpg',
-    location: 'Gurugram · Sector 29',
+    image: '/src/assets/images/store_gurugram_flagship.jpg',
+    location: 'Gurugram · Sector 70',
   },
   {
     id: 'badshahpur-exterior',
-    title: 'Badshahpur Golf Course Road Hub',
+    title: 'Noida Expressway Flagship',
     space: 'Exteriors',
     caption:
       'Expansive boulevard frontage with 8 high-capacity precision bays, road-force diagnostic balancing, and touchless run-flat mounting.',
-    image: '/src/assets/images/store_badshahpur_1795691739573.jpg',
+    image: '/src/assets/images/store_noida_coming_soon.jpg',
     location: 'Badshahpur · Golf Course Road',
   },
   {
     id: 'bengaluru-exterior',
-    title: 'Bengaluru Koramangala Boutique',
+    title: 'Bengaluru Attibele Flagship',
     space: 'Exteriors',
     caption:
       'Our signature tree-lined 80 Feet Road boutique equipped with EV-ready jacking pads, custom alloy wall, and quiet touring tyre lab.',
-    image: '/src/assets/images/store_bengaluru_1795691741329.jpg',
-    location: 'Bengaluru · Koramangala',
+    image: '/src/assets/images/store_bengaluru_flagship.jpg',
+    location: 'Bengaluru · Attibele',
   },
 ];
 
@@ -187,7 +187,7 @@ export const PRODUCTS: ProductItem[] = [
     tagline: 'Ultra-high performance & all-season precision',
     description:
       'Engineered rubber compounds from global Tier-1 manufacturers, laser-matched to your vehicle’s load rating, speed index, and daily road conditions.',
-    image: '/src/assets/images/product_tyre_1795691727915.jpg',
+    image: '/src/assets/images/product_tyre.png',
     brands: ['Michelin', 'Pirelli', 'Continental', 'Bridgestone', 'Yokohama'],
     highlights: [
       'Wet-grip & low-noise touring patterns',
@@ -232,7 +232,7 @@ export const PRODUCTS: ProductItem[] = [
     tagline: 'Instant ignition reliability for modern electronics',
     description:
       'AGM, EFB, and maintenance-free automotive batteries tested under load to power start-stop systems, luxury infotainment, and harsh climate starts.',
-    image: '/src/assets/images/product_battery_1795691730215.jpg',
+    image: '/src/assets/images/product_battery.png',
     brands: ['Amaron', 'Exide', 'Varta', 'Bosch'],
     highlights: [
       'Free alternator & cranking-health diagnostics',
@@ -277,7 +277,7 @@ export const PRODUCTS: ProductItem[] = [
     tagline: 'Flow-formed & forged strength with bespoke stance',
     description:
       'Lightweight precision-machined alloy wheels that reduce unsprung mass, sharpen steering response, and transform your vehicle’s silhouette.',
-    image: '/src/assets/images/product_alloy_1795691732408.jpg',
+    image: '/src/assets/images/product_alloy.png',
     brands: ['BBS', 'OZ Racing', 'Enkei', 'Lenso', 'Momo'],
     highlights: [
       'Hub-centric fitment & caliper clearance verification',
@@ -322,7 +322,7 @@ export const PRODUCTS: ProductItem[] = [
     tagline: 'Showroom-grade protection & wheel detailing',
     description:
       'Curated hydrophobic sealants, pH-neutral brake-dust removers, and tyre-conditioning formulas used inside every Motozee flagship bay.',
-    image: '/src/assets/images/product_autocare_1795691735019.jpg',
+    image: '/src/assets/images/product_autocare.png',
     brands: ['Gyeon', 'Meguiar’s', 'Koch-Chemie', 'Motozee Lab'],
     highlights: [
       'Ceramic alloy coating against brake dust buildup',
@@ -369,30 +369,30 @@ export const SERVICES: ServiceItem[] = [
     name: 'Wheel Alignment',
     shortLines: ['Wheel', 'Alignment'],
     description:
-      'Sub-millimeter 3D optical camber, caster, and toe calibration using Hunter HawkEye Elite cameras for razor-sharp straight-line tracking.',
+      '3D optical camber, caster, and toe calibration for sharp straight-line tracking.',
     duration: '30 mins',
     price: '₹1,200',
     image: ALIGNMENT_SERVICE_IMAGE,
     includes: [
-      'Full 4-wheel 3D optical geometry scan',
-      'Steering angle sensor reset & center-lock check',
-      'Before & after digital alignment printout',
+      '4-wheel 3D optical scan',
+      'Steering sensor reset',
+      'Before & after printout',
     ],
     workflow: [
       {
         step: '01',
-        title: 'Digital Intake & Tread Scan',
-        detail: 'We inspect uneven wear patterns, tie-rods, and tire pressures before clamping non-contact optical targets.',
+        title: 'Intake & Tread Scan',
+        detail: 'Check wear, tie-rods, and tyre pressure.',
       },
       {
         step: '02',
-        title: '3D Optical Geometry Calibration',
-        detail: 'Camber, caster, and toe angles are adjusted live to your exact OEM chassis specification within 0.01°.',
+        title: '3D Geometry Calibration',
+        detail: 'Live camber, caster, and toe adjustment to 0.01°.',
       },
       {
         step: '03',
-        title: 'Steering Center & Verification Report',
-        detail: 'Final steering wheel centering, torque verification, and a digital before/after geometry report.',
+        title: 'Steering Center Report',
+        detail: 'Final centering, torque check, and digital report.',
       },
     ],
   },
@@ -401,30 +401,30 @@ export const SERVICES: ServiceItem[] = [
     name: 'Wheel Balancing',
     shortLines: ['Wheel', 'Balancing'],
     description:
-      'Laser-guided dynamic and road-force wheel balancing eliminates high-speed steering vibration and extends tyre tread life evenly.',
+      'Laser-guided road-force balancing to eliminate highway steering vibration.',
     duration: '25 mins',
     price: '₹800',
     image: VIDEO_SERVICE_BAY_IMAGE,
     includes: [
-      'High-precision laser plane weight placement',
-      'Concealed adhesive weights for black alloy rims',
-      'Rim run-out & tyre uniformity inspection',
+      'Laser weight placement',
+      'Hidden black alloy weights',
+      'Rim run-out check',
     ],
     workflow: [
       {
         step: '01',
-        title: 'Hub Cleaning & Run-Out Check',
-        detail: 'Each wheel is mounted via precision collets to inspect lateral and radial rim trueness.',
+        title: 'Hub & Run-Out Check',
+        detail: 'Inspect rim trueness via precision collets.',
       },
       {
         step: '02',
-        title: 'Laser-Guided Road-Force Spin',
-        detail: 'Simulated road load detects subtle sidewall stiffness mismatches and static/dynamic imbalance.',
+        title: 'Road-Force Spin',
+        detail: 'Detect static, dynamic, and sidewall imbalance.',
       },
       {
         step: '03',
-        title: 'Concealed Color-Matched Weighting',
-        detail: 'Black or silver adhesive weights are placed seamlessly behind spokes for a clean factory appearance.',
+        title: 'Concealed Weighting',
+        detail: 'Color-matched weights hidden behind spokes.',
       },
     ],
   },
@@ -433,30 +433,30 @@ export const SERVICES: ServiceItem[] = [
     name: 'Tyre Fitting',
     shortLines: ['Tyre', 'Fitting'],
     description:
-      '100% leverless, touchless automatic tyre mounting designed specifically for low-profile run-flats and sensitive forged alloy finishes.',
+      '100% touchless automatic mounting for run-flats and forged alloys.',
     duration: '40 mins',
     price: '₹600 / set',
     image: STORE_SERVICE_BAYS_IMAGE,
     includes: [
-      'Zero rim-contact polymer mounting heads',
-      'Precision torque-wrench lug tightening',
-      'Pure nitrogen inflation & TPMS sensor check',
+      'Zero-contact polymer heads',
+      'Hand-torqued lug nuts',
+      'Nitrogen fill & TPMS check',
     ],
     workflow: [
       {
         step: '01',
-        title: 'Touchless Bead Breaking',
-        detail: 'Polymer roller arms demount old tyres without metal pry-bars ever touching your alloy lip.',
+        title: 'Touchless Demount',
+        detail: 'Polymer rollers protect your alloy lip.',
       },
       {
         step: '02',
-        title: 'TPMS & Valve Renewal',
-        detail: 'Fresh high-pressure valves or TPMS seals are installed and tested before bead seating.',
+        title: 'TPMS & Valve Check',
+        detail: 'Fresh high-pressure valves and seal test.',
       },
       {
         step: '03',
-        title: 'Nitrogen Fill & Calibrated Torque',
-        detail: 'Wheels are inflated with dry nitrogen and torqued by hand in star-sequence to OEM Newton-meters.',
+        title: 'Nitrogen & OEM Torque',
+        detail: 'Dry nitrogen fill and hand-calibrated torque.',
       },
     ],
   },
@@ -465,30 +465,30 @@ export const SERVICES: ServiceItem[] = [
     name: 'Auto Care',
     shortLines: ['Auto', 'Care'],
     description:
-      'Preventative mechanical and cosmetic wellness covering brake pads, battery health diagnostics, AC cabin filtration, and wheel detailing.',
+      'Preventative brake, battery, AC, and deep alloy care in one visit.',
     duration: '45 mins',
     price: '₹1,800',
     image: STORE_LOUNGE_IMAGE,
     includes: [
-      '24-point suspension & underbody safety check',
-      'Brake rotor thickness & fluid moisture test',
-      'Deep alloy decontamination & tyre conditioning',
+      '24-point safety check',
+      'Brake & battery health test',
+      'Deep alloy decontamination',
     ],
     workflow: [
       {
         step: '01',
-        title: '24-Point Safety & Battery Diagnostic',
-        detail: 'Load-testing battery health, brake pad thickness, fluid boiling point, and suspension bushings.',
+        title: 'Safety & Battery Scan',
+        detail: 'Test battery load, brake pads, and suspension.',
       },
       {
         step: '02',
-        title: 'Deep Wheel & Caliper Decontamination',
-        detail: 'pH-neutral iron fallout cleaning removes baked-on brake dust from barrels and calipers.',
+        title: 'Wheel Decontamination',
+        detail: 'pH-neutral cleaning for barrels and calipers.',
       },
       {
         step: '03',
-        title: 'Hydrophobic Protection & Handover',
-        detail: 'Satin UV sidewall conditioning and glass protection leave your car spotless and highway-ready.',
+        title: 'Protection & Handover',
+        detail: 'UV tyre dressing and hydrophobic glass coat.',
       },
     ],
   },
@@ -498,12 +498,12 @@ export const STORES: StoreItem[] = [
   {
     id: 'gurugram',
     city: 'Gurugram',
-    area: 'Sector 29',
-    address: 'Plot 14, Leisure Valley Road, Sector 29, Gurugram, Haryana 122002',
+    area: 'Badshahpur · Sector 70',
+    address: 'Sector 70, Badshahpur, Gurugram, Haryana 122101',
     hours: 'Open Daily · 9:30 AM – 8:30 PM',
     phone: '+91 124 489 2900',
     bays: '6 Precision Service Bays · Coffee Lounge',
-    image: '/src/assets/images/store_gurugram_1795691737133.jpg',
+    image: '/src/assets/images/store_gurugram_flagship.jpg',
     highlights: [
       'Hunter 3D Optical Alignment Bay',
       'Dedicated Performance & Luxury Car Lift',
@@ -519,37 +519,14 @@ export const STORES: StoreItem[] = [
     ],
   },
   {
-    id: 'badshahpur',
-    city: 'Badshahpur',
-    area: 'Golf Course Road',
-    address: 'SCO 42–44, Golf Course Extension, Badshahpur, Gurugram 122101',
-    hours: 'Open Daily · 9:30 AM – 8:30 PM',
-    phone: '+91 124 489 3100',
-    bays: '8 Precision Service Bays · Express Fitment',
-    image: '/src/assets/images/store_badshahpur_1795691739573.jpg',
-    highlights: [
-      'Touchless Run-Flat & Forged Rim Fitment',
-      'Road-Force Diagnostic Balancing Suite',
-      'Express 30-Minute Service Lane',
-    ],
-    gallery: [
-      STORE_GALLERY_PHOTOS[8],
-      STORE_GALLERY_PHOTOS[3],
-      STORE_GALLERY_PHOTOS[2],
-      STORE_GALLERY_PHOTOS[1],
-      STORE_GALLERY_PHOTOS[5],
-      STORE_GALLERY_PHOTOS[6],
-    ],
-  },
-  {
     id: 'bengaluru',
     city: 'Bengaluru',
-    area: 'Koramangala',
-    address: '80 Feet Road, 4th Block, Koramangala, Bengaluru, Karnataka 560034',
+    area: 'Attibele · Krishnasagara',
+    address: 'Krishnasagara, Attibele, Bengaluru, Karnataka 562107',
     hours: 'Open Daily · 9:30 AM – 8:30 PM',
     phone: '+91 80 4680 7400',
     bays: '5 Precision Service Bays · Alloy Studio',
-    image: '/src/assets/images/store_bengaluru_1795691741329.jpg',
+    image: '/src/assets/images/store_bengaluru_flagship.jpg',
     highlights: [
       'Curated Forged & Flow-Formed Alloy Wall',
       'EV-Ready High-Load Tyre & Jacking Pads',
@@ -557,48 +534,185 @@ export const STORES: StoreItem[] = [
     ],
     gallery: [
       STORE_GALLERY_PHOTOS[9],
-      STORE_GALLERY_PHOTOS[5],
-      STORE_GALLERY_PHOTOS[2],
-      STORE_GALLERY_PHOTOS[4],
-      STORE_GALLERY_PHOTOS[1],
-      STORE_GALLERY_PHOTOS[3],
+      {
+        id: 'bengaluru-interior',
+        title: 'Precision Alignment Hall & Lounge',
+        space: 'Precision Bays',
+        caption: 'Dedicated 3D alignment bay, detailing studio, and reception lounge.',
+        image: '/src/assets/images/store_bengaluru_interior.jpg',
+        location: 'Bengaluru · Attibele',
+      },
+      {
+        id: 'bengaluru-carwash',
+        title: 'Schumak Automated Car Wash Bay',
+        space: 'Precision Bays',
+        caption: 'Automated RO-treated pressure wash & detailing bay.',
+        image: '/src/assets/images/store_bengaluru_carwash.jpg',
+        location: 'Bengaluru · Attibele',
+      },
+      {
+        id: 'bengaluru-inventory',
+        title: 'Multi-Brand Tyre Inventory',
+        space: 'Showroom & Lounge',
+        caption: 'Climate-protected multi-brand tyre racks ready for express fitment.',
+        image: '/src/assets/images/store_bengaluru_inventory.jpg',
+        location: 'Bengaluru · Attibele',
+      },
+      {
+        id: 'bengaluru-reception',
+        title: 'Customer Reception & Consultation Desk',
+        space: 'Showroom & Lounge',
+        caption: 'Dedicated Bridgestone & multi-brand tyre consultation desk.',
+        image: '/src/assets/images/store_bengaluru_reception.jpg',
+        location: 'Bengaluru · Attibele',
+      },
+      {
+        id: 'bengaluru-machines',
+        title: 'Tyre Changer, Balancer & Nitrogen Bay',
+        space: 'Precision Bays',
+        caption: 'Automated tyre mounting, wheel balancing, and nitrogen inflation station.',
+        image: '/src/assets/images/store_bengaluru_machines.jpg',
+        location: 'Bengaluru · Attibele',
+      },
+    ],
+  },
+  {
+    id: 'noida',
+    city: 'Noida',
+    area: 'Noida Expressway',
+    address: 'Sector 104, Noida Expressway, Noida, Uttar Pradesh 201304',
+    hours: 'Opening Soon · 9:30 AM – 8:30 PM',
+    phone: '+91 120 489 3100',
+    bays: '8 Precision Service Bays · Express Fitment',
+    image: '/src/assets/images/store_noida_coming_soon.jpg',
+    highlights: [
+      'Touchless Run-Flat & Forged Rim Fitment',
+      'Road-Force Diagnostic Balancing Suite',
+      'Express 30-Minute Service Lane',
+    ],
+    gallery: [
+      {
+        ...STORE_GALLERY_PHOTOS[8],
+        id: 'noida-coming-soon-1',
+        title: 'Noida Flagship Exterior — Coming Soon',
+      },
+      {
+        ...STORE_GALLERY_PHOTOS[8],
+        id: 'noida-coming-soon-2',
+        title: 'Reception & Customer Lounge — Coming Soon',
+      },
+      {
+        ...STORE_GALLERY_PHOTOS[8],
+        id: 'noida-coming-soon-3',
+        title: 'Eight-Bay Precision Hall — Coming Soon',
+      },
+      {
+        ...STORE_GALLERY_PHOTOS[8],
+        id: 'noida-coming-soon-4',
+        title: 'Tyre Compound Gallery — Coming Soon',
+      },
+      {
+        ...STORE_GALLERY_PHOTOS[8],
+        id: 'noida-coming-soon-5',
+        title: 'Forged Alloy Studio — Coming Soon',
+      },
+      {
+        ...STORE_GALLERY_PHOTOS[8],
+        id: 'noida-coming-soon-6',
+        title: '3D Alignment & Balancing Bay — Coming Soon',
+      },
     ],
   },
 ];
 
 export const REVIEWS: ReviewItem[] = [
   {
-    id: 'arjun',
+    id: 'deepansh-tandon',
     quote:
-      '“Outstanding service and expert advice. My car feels brand new on the road.”',
-    name: 'Arjun Mehta',
-    city: 'Gurugram',
+      '“Got my wheel balancing and alignment done here and the experience was really smooth. The team diagnosed and fixed my steering issue properly — the pricing was also very affordable and genuine.”',
+    name: 'Deepansh Tandon',
+    city: 'Gurugram · Sector 70',
     storeId: 'gurugram',
     rating: 5,
-    avatar: '/src/assets/images/avatar_arjun_1795691743509.jpg',
-    vehicle: 'BMW 330i M Sport',
+    avatar: '',
+    vehicle: 'Google Review',
   },
   {
-    id: 'riya',
+    id: 'pujit-dua',
     quote:
-      '“Premium experience from start to finish. Quick, professional, and completely hassle-free.”',
-    name: 'Riya Sharma',
-    city: 'Badshahpur',
-    storeId: 'badshahpur',
+      '“Had a wonderful experience at Motozee. Got all the tyres replaced for my Toyota Glanza in around 30 mins. Wheel balancing and alignment was also complimentary. Highly recommended.”',
+    name: 'Pujit Dua',
+    city: 'Gurugram · Sector 70',
+    storeId: 'gurugram',
     rating: 5,
-    avatar: '/src/assets/images/avatar_riya_1795691743454.jpg',
-    vehicle: 'Audi Q5 Technology',
+    avatar: '',
+    vehicle: 'Toyota Glanza',
   },
   {
-    id: 'karan',
+    id: 'ayush-shukla',
     quote:
-      '“Great range, genuine products and a team that really cares about your drive.”',
-    name: 'Karan Nair',
-    city: 'Bengaluru',
+      '“Just got a new set of Yokohama Earth-1 tyres for my Honda Jazz from Motozee. Job completed in 30 mins flat. Great team, great equipment and customer-centric operations!”',
+    name: 'Ayush Shukla',
+    city: 'Gurugram · Sector 70',
+    storeId: 'gurugram',
+    rating: 5,
+    avatar: '',
+    vehicle: 'Honda Jazz',
+  },
+  {
+    id: 'abdur-rahman',
+    quote:
+      '“Visited for wheel balancing and alignment. Mr. Nakul was there and I thoroughly enjoyed their work and how they interacted with clients. Perfect 10 out of 10 experience.”',
+    name: 'Abdur Rahman',
+    city: 'Gurugram · Sector 70',
+    storeId: 'gurugram',
+    rating: 5,
+    avatar: '',
+    vehicle: 'Google Review',
+  },
+  {
+    id: 'udaya-edwin',
+    quote:
+      '“Excellent service! Great experience at Motozee for new tyres, wheel balancing, alignment, and car spa. My car feels much smoother and better after the service.”',
+    name: 'udaya edwin',
+    city: 'Bengaluru · Attibele',
     storeId: 'bengaluru',
     rating: 5,
-    avatar: '/src/assets/images/avatar_karan_1795691746133.jpg',
-    vehicle: 'Porsche Macan S',
+    avatar: '',
+    vehicle: 'Google Review',
+  },
+  {
+    id: 'chandu-ravuri',
+    quote:
+      '“One of the best tyre stores around. Great stock of high-end tyres like Michelin — the team helped me choose the right spec and fitted them with absolute precision.”',
+    name: 'Chandu Ravuri',
+    city: 'Bengaluru · Attibele',
+    storeId: 'bengaluru',
+    rating: 5,
+    avatar: '',
+    vehicle: 'Google Review',
+  },
+  {
+    id: 'damandeep-singh',
+    quote:
+      '“Great place to get your cars washed and detailed. Have bought tyres from them and used their wheel balancing and alignment. Great job at a good price.”',
+    name: 'Damandeep Singh',
+    city: 'Bengaluru · Attibele',
+    storeId: 'bengaluru',
+    rating: 5,
+    avatar: '',
+    vehicle: 'Google Review',
+  },
+  {
+    id: 'hari-venkat',
+    quote:
+      '“Exceptional service delivered by courteous and professional staff who provided clear recommendations. Pricing is quite reasonable compared to other market alternatives.”',
+    name: 'Hari Venkat Rao G',
+    city: 'Bengaluru · Attibele',
+    storeId: 'bengaluru',
+    rating: 5,
+    avatar: '',
+    vehicle: 'Google Review',
   },
 ];
 

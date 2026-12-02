@@ -8,10 +8,13 @@ import {
   ArrowRight,
   ArrowUpRight,
   Award,
+  ChevronLeft,
+  ChevronRight,
   Gem,
   Play,
   ShieldCheck,
   Star,
+  User,
   Zap,
 } from 'lucide-react';
 import {
@@ -30,6 +33,11 @@ import {
 } from './data/motozeeData';
 import { MotozeeLogo } from './components/MotozeeLogo';
 import { Navbar } from './components/Navbar';
+import { TyreServiceFinderBar } from './components/TyreServiceFinderBar';
+import { MotozeeTrustAndFaqSection } from './components/MotozeeTrustAndFaqSection';
+import { AuthorizedPartnersSection } from './components/AuthorizedPartnersSection';
+import { BookingModal } from './components/BookingModal';
+import { SidebarDrawer } from './components/SidebarDrawer';
 import {
   AutoCareIcon,
   InstagramBadge,
@@ -61,7 +69,18 @@ export default function App() {
   const [route, setRoute] = useState<string>(() => getRouteFromHash());
   const [scrollProgress, setScrollProgress] = useState(0);
   const [rangeStartIndex, setRangeStartIndex] = useState(0);
+  const [videoFilter, setVideoFilter] = useState<'all' | 'youtube' | 'instagram'>('all');
+  const [bookingModalOpen, setBookingModalOpen] = useState(false);
+  const [menuDrawerOpen, setMenuDrawerOpen] = useState(false);
   const pendingSectionRef = useRef<string | null>(null);
+  const reviewsScrollRef = useRef<HTMLDivElement>(null);
+
+  const scrollReviews = (dir: 'left' | 'right') => {
+    const el = reviewsScrollRef.current;
+    if (!el) return;
+    const step = Math.min(360, el.clientWidth * 0.85);
+    el.scrollBy({ left: dir === 'left' ? -step : step, behavior: 'smooth' });
+  };
 
   // Visible 3 products in the "Meet your next upgrade." showcase
   const visibleProducts = [
@@ -354,56 +373,42 @@ export default function App() {
         {/* ==================== 1. HERO SECTION ==================== */}
         <section
           id="hero"
-          className="relative min-h-[100svh] sm:min-h-[680px] lg:min-h-[760px] lg:h-[94vh] lg:max-h-[860px] flex items-center bg-[#0A0B0D] overflow-hidden"
+          className="relative min-h-[460px] sm:min-h-[520px] lg:min-h-[570px] flex flex-col justify-start bg-[#060709] overflow-hidden"
         >
           <div className="absolute inset-0 pointer-events-none">
             <img
               src={HERO_IMAGE}
               alt="Matte black luxury sports car forged alloy wheel and yellow brake caliper"
               referrerPolicy="no-referrer"
-              className="hero-bg gsap-parallax w-full h-full object-cover object-[76%_center] lg:object-right"
+              className="hero-bg gsap-parallax w-full h-full object-cover object-center opacity-80"
             />
             <div
-              className="absolute inset-0 hidden lg:block"
+              className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(90deg, rgba(10,11,13,0.92) 0%, rgba(10,11,13,0.74) 34%, rgba(10,11,13,0.22) 64%, rgba(10,11,13,0.12) 100%)',
+                  'linear-gradient(180deg, rgba(6,7,9,0.92) 0%, rgba(6,7,9,0.68) 38%, rgba(6,7,9,0.38) 72%, rgba(6,7,9,0.94) 100%)',
               }}
             />
-            <div
-              className="absolute inset-0 lg:hidden"
-              style={{
-                background:
-                  'linear-gradient(180deg, rgba(10,11,13,0.76) 0%, rgba(10,11,13,0.58) 45%, rgba(10,11,13,0.92) 100%)',
-              }}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0A0B0D] via-transparent to-black/35" />
           </div>
 
-          <div className="relative z-10 max-w-[1280px] mx-auto w-full px-5 sm:px-6 md:px-10 pt-24 pb-24">
-            <div className="max-w-[540px] mx-auto lg:mx-0 text-center lg:text-left">
-              <p className="hero-stagger text-[11px] sm:text-[12px] font-bold tracking-[0.22em] uppercase text-[#F5C400]">
+          <div className="relative z-10 max-w-[1280px] mx-auto w-full px-5 sm:px-6 md:px-10 pt-36 sm:pt-42 lg:pt-48 pb-20 sm:pb-24 lg:pb-24">
+            <div className="max-w-[740px] mx-auto text-center">
+              <p className="hero-stagger text-[11px] font-bold tracking-[0.18em] uppercase text-[#F5C400]">
                 THE PREMIUM TYRE STORES
               </p>
 
-              <h1 className="hero-stagger font-display text-[38px] sm:text-[56px] lg:text-[66px] font-bold leading-[1.05] tracking-[-0.03em] text-white mt-3.5">
-                Every drive
-                <br />
-                deserves better.
+              <h1 className="hero-stagger font-display text-[36px] sm:text-[50px] lg:text-[58px] font-bold leading-[1.08] tracking-[-0.03em] text-white mt-3">
+                Every drive deserves better
               </h1>
 
-              <p className="hero-stagger text-[15px] sm:text-[17px] text-white/82 font-normal mt-4 tracking-[0.005em]">
-                Tyres. Batteries. Alloys. Auto care.
-              </p>
-
-              <div className="hero-stagger mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+              <div className="hero-stagger mt-7 flex flex-col sm:flex-row items-center justify-center gap-3.5">
                 <motion.button
                   type="button"
                   whileHover={{ y: -2, scale: 1.015 }}
                   whileTap={{ scale: 0.98 }}
                   transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
                   onClick={() => navigateRoute('/store-tour')}
-                  className="w-full max-w-[260px] sm:w-auto px-6 py-3.5 sm:py-3 rounded-full bg-[#F5C400] hover:bg-[#E0B200] text-[#0A0B0D] text-[14px] font-bold inline-flex items-center justify-center gap-2 shadow-[0_8px_30px_rgba(245,196,0,0.22)] transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  className="w-full max-w-[240px] sm:w-auto px-6 py-3 rounded-full bg-[#F5C400] hover:bg-[#E0B200] text-[#0A0B0D] text-[13.5px] font-bold inline-flex items-center justify-center gap-2 shadow-[0_8px_30px_rgba(245,196,0,0.22)] transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
                   <span>Explore Motozee</span>
                   <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
@@ -415,30 +420,21 @@ export default function App() {
                   whileTap={{ scale: 0.98 }}
                   transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
                   onClick={() => navigateRoute(`/watch/${BRAND_FILM.id}`)}
-                  className="w-full max-w-[260px] sm:w-auto px-6 py-3.5 sm:py-3 rounded-full bg-black/45 hover:bg-white/12 text-white text-[14px] font-medium border border-white/35 backdrop-blur-md inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400]"
+                  className="w-full max-w-[240px] sm:w-auto px-6 py-3 rounded-full bg-white/10 hover:bg-white/18 text-white text-[13.5px] font-medium border border-white/30 backdrop-blur-md inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400]"
                 >
                   <Play className="w-3.5 h-3.5 fill-white" />
-                  <span>Watch the film</span>
+                  <span>Watch</span>
                 </motion.button>
               </div>
             </div>
           </div>
-
-          <button
-            type="button"
-            onClick={() => scrollToSection('explore')}
-            className="hero-scroll-cue absolute bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-white/75 hover:text-[#F5C400] transition-colors cursor-pointer px-3 py-1.5 rounded-full whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400]"
-          >
-            <span>Scroll to discover</span>
-            <motion.span
-              animate={{ y: [0, 3.5, 0] }}
-              transition={{ duration: 1.9, repeat: Infinity, ease: 'easeInOut' }}
-              className="inline-flex"
-            >
-              <ArrowDown className="w-3.5 h-3.5" />
-            </motion.span>
-          </button>
         </section>
+
+        {/* ==================== 1B. QUICK FITMENT & BAY FINDER ==================== */}
+        <TyreServiceFinderBar
+          onNavigateRoute={navigateRoute}
+          onOpenBooking={() => setBookingModalOpen(true)}
+        />
 
         {/* ==================== 2. OUR RANGE ==================== */}
         <section
@@ -448,17 +444,14 @@ export default function App() {
           <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-3 gsap-reveal-group text-center lg:text-left">
-                <p className="gsap-reveal-item text-[11px] font-bold tracking-[0.18em] uppercase text-[#14161A]">
+                <p className="gsap-reveal-item text-[11px] font-bold tracking-[0.18em] uppercase text-[#F5B400]">
                   OUR RANGE
                 </p>
-                <h2 className="gsap-reveal-item font-display text-[32px] sm:text-[40px] font-bold leading-[1.06] tracking-[-0.03em] text-[#0E1013] mt-2.5">
+                <h2 className="gsap-reveal-item font-display text-[28px] sm:text-[34px] lg:text-[38px] font-bold leading-[1.1] tracking-[-0.03em] text-[#0E1013] mt-2.5">
                   Meet your
                   <br />
-                  next upgrade.
+                  next upgrade
                 </h2>
-                <p className="gsap-reveal-item text-[14px] text-[#5B5F66] leading-[1.55] mt-3.5 max-w-[260px] mx-auto lg:mx-0">
-                  Premium products for performance, safety and a smoother drive.
-                </p>
               </div>
 
               <div className="lg:col-span-9 flex flex-col lg:flex-row items-center gap-6 lg:gap-5">
@@ -543,18 +536,14 @@ export default function App() {
           <div className="relative z-10 max-w-[1280px] mx-auto w-full px-5 sm:px-6 md:px-10 py-14 sm:py-16 lg:py-20">
             <div className="grid grid-cols-1 lg:grid-cols-12">
               <div className="lg:col-start-7 lg:col-span-6 gsap-reveal-group text-center lg:text-left">
-                <p className="gsap-reveal-item text-[11px] font-bold tracking-[0.2em] uppercase text-[#F5C400]">
+                <p className="gsap-reveal-item text-[11px] font-bold tracking-[0.18em] uppercase text-[#F5C400]">
                   ENGINEERED FOR EVERY ROAD
                 </p>
-                <h2 className="gsap-reveal-item font-display text-[34px] sm:text-[46px] font-bold leading-[1.06] tracking-[-0.03em] text-white mt-2.5">
+                <h2 className="gsap-reveal-item font-display text-[28px] sm:text-[34px] lg:text-[38px] font-bold leading-[1.1] tracking-[-0.03em] text-white mt-2.5">
                   Grip, comfort
                   <br />
-                  and control.
+                  and control
                 </h2>
-                <p className="gsap-reveal-item text-[15px] text-white/78 leading-[1.6] mt-3.5 max-w-[400px] mx-auto lg:mx-0">
-                  High-performance tyres that keep you confident in every
-                  condition.
-                </p>
 
                 <div className="gsap-reveal-item mt-8 grid grid-cols-3 divide-x divide-white/15 max-w-[460px] mx-auto lg:mx-0">
                   <div className="px-2 sm:pr-4 sm:pl-0 flex flex-col items-center text-center">
@@ -588,7 +577,7 @@ export default function App() {
         >
           <div className="absolute inset-0 pointer-events-none">
             <img
-              src={EXPERIENCE_STORE_IMAGE}
+              src="/src/assets/images/motozee_store_exterior_1795691735598.jpg"
               alt="Motozee modern black-and-glass flagship tyre store exterior illuminated at dusk"
               referrerPolicy="no-referrer"
               className="gsap-parallax w-full h-full object-cover object-center"
@@ -605,17 +594,14 @@ export default function App() {
 
           <div className="relative z-10 max-w-[1280px] mx-auto w-full px-5 sm:px-6 md:px-10 py-14 sm:py-16 lg:py-20">
             <div className="max-w-[400px] mx-auto lg:mx-0 text-center lg:text-left gsap-reveal-group">
-              <p className="gsap-reveal-item text-[11px] font-bold tracking-[0.2em] uppercase text-[#F5C400]">
+              <p className="gsap-reveal-item text-[11px] font-bold tracking-[0.18em] uppercase text-[#F5C400]">
                 THE MOTOZEE EXPERIENCE
               </p>
-              <h2 className="gsap-reveal-item font-display text-[34px] sm:text-[46px] font-bold leading-[1.06] tracking-[-0.03em] text-white mt-2.5">
+              <h2 className="gsap-reveal-item font-display text-[28px] sm:text-[34px] lg:text-[38px] font-bold leading-[1.1] tracking-[-0.03em] text-white mt-2.5">
                 More than a
                 <br />
-                tyre store.
+                tyre store
               </h2>
-              <p className="gsap-reveal-item text-[15px] text-white/80 leading-[1.6] mt-3.5 max-w-[330px] mx-auto lg:mx-0">
-                A modern, professional space for all your auto care needs.
-              </p>
 
               <div className="gsap-reveal-item mt-7 flex justify-center lg:justify-start">
                 <motion.button
@@ -637,55 +623,43 @@ export default function App() {
         {/* ==================== 5. OUR SERVICES ==================== */}
         <section
           id="services"
-          className="relative bg-[#0B0C0E] overflow-hidden min-h-[420px] lg:min-h-[470px] flex items-center border-t border-white/10"
+          className="bg-white text-[#0E1013] border-t border-black/8 py-14 sm:py-16 lg:py-20"
         >
-          <div className="absolute inset-0 pointer-events-none">
-            <div className="relative w-full lg:w-[66%] h-full overflow-hidden">
-              <img
-                src={ALIGNMENT_SERVICE_IMAGE}
-                alt="3D optical laser wheel alignment target plate mounted to a black sports car alloy wheel"
-                referrerPolicy="no-referrer"
-                className="gsap-parallax w-full h-full object-cover object-left"
-              />
-              <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    'linear-gradient(90deg, rgba(11,12,14,0.12) 0%, rgba(11,12,14,0.16) 52%, rgba(11,12,14,0.88) 70%, #0B0C0E 84%)',
-                }}
-              />
-            </div>
-            <div className="absolute inset-0 bg-[#0B0C0E]/74 lg:hidden" />
-          </div>
+          <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-6">
+                <div className="rounded-2xl overflow-hidden border border-black/[0.08] shadow-[0_16px_40px_rgba(14,16,19,0.08)] aspect-[16/10] bg-[#EAEAEA]">
+                  <img
+                    src={ALIGNMENT_SERVICE_IMAGE}
+                    alt="3D optical laser wheel alignment target plate mounted to a black sports car alloy wheel"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover object-left"
+                  />
+                </div>
+              </div>
 
-          <div className="relative z-10 max-w-[1280px] mx-auto w-full px-5 sm:px-6 md:px-10 py-14 sm:py-16 lg:py-20">
-            <div className="grid grid-cols-1 lg:grid-cols-12">
-              <div className="lg:col-start-7 lg:col-span-6 gsap-reveal-group text-center lg:text-left">
-                <p className="gsap-reveal-item text-[11px] font-bold tracking-[0.2em] uppercase text-[#F5C400]">
+              <div className="lg:col-span-6 gsap-reveal-group text-center lg:text-left">
+                <p className="gsap-reveal-item text-[11px] font-bold tracking-[0.18em] uppercase text-[#F5B400]">
                   OUR SERVICES
                 </p>
-                <h2 className="gsap-reveal-item font-display text-[34px] sm:text-[46px] font-bold leading-[1.06] tracking-[-0.03em] text-white mt-2.5">
+                <h2 className="gsap-reveal-item font-display text-[28px] sm:text-[34px] lg:text-[38px] font-bold leading-[1.1] tracking-[-0.03em] text-[#0E1013] mt-2.5">
                   Precision in
                   <br />
-                  every detail.
+                  every detail
                 </h2>
-                <p className="gsap-reveal-item text-[15px] text-white/78 leading-[1.6] mt-3.5 max-w-[430px] mx-auto lg:mx-0">
-                  From wheel alignment to balancing and fitting, we keep your
-                  drive at its best.
-                </p>
 
-                <div className="gsap-reveal-item mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-0 sm:divide-x divide-white/15 max-w-[500px] mx-auto lg:mx-0">
+                <div className="gsap-reveal-item mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-[520px] mx-auto lg:mx-0">
                   {SERVICES.map((service) => (
                     <button
                       key={service.id}
                       type="button"
                       onClick={() => navigateRoute(`/services/${service.id}`)}
-                      className="group px-3 py-3 sm:py-1.5 rounded-xl sm:rounded-none bg-white/[0.05] sm:bg-transparent border border-white/10 sm:border-0 flex flex-col items-center text-center text-white/85 hover:text-[#F5C400] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400]"
+                      className="group px-3 py-4 rounded-xl bg-[#F5F5F7] hover:bg-[#F5C400] border border-black/[0.07] flex flex-col items-center text-center text-[#0E1013] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400]"
                     >
-                      <span className="transition-transform duration-200 group-hover:-translate-y-0.5">
+                      <span className="transition-transform duration-200 group-hover:-translate-y-0.5 text-[#0E1013]">
                         {renderServiceIcon(service.id)}
                       </span>
-                      <span className="mt-2.5 text-[12px] leading-[1.3] font-medium">
+                      <span className="mt-2.5 text-[12px] leading-[1.3] font-semibold">
                         {service.shortLines[0]}
                         <br />
                         {service.shortLines[1]}
@@ -698,6 +672,9 @@ export default function App() {
           </div>
         </section>
 
+        {/* ==================== 5B. AUTHORIZED PARTNERS (OPTION 3) ==================== */}
+        <AuthorizedPartnersSection onNavigateRoute={navigateRoute} />
+
         {/* ==================== 6. OUR STORES ==================== */}
         <section
           id="stores"
@@ -706,18 +683,14 @@ export default function App() {
           <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-3 gsap-reveal-group text-center lg:text-left">
-                <p className="gsap-reveal-item text-[11px] font-bold tracking-[0.18em] uppercase text-[#14161A]">
+                <p className="gsap-reveal-item text-[11px] font-bold tracking-[0.18em] uppercase text-[#F5B400]">
                   OUR STORES
                 </p>
-                <h2 className="gsap-reveal-item font-display text-[32px] sm:text-[40px] font-bold leading-[1.06] tracking-[-0.03em] text-[#0E1013] mt-2.5">
+                <h2 className="gsap-reveal-item font-display text-[28px] sm:text-[34px] lg:text-[38px] font-bold leading-[1.1] tracking-[-0.03em] text-[#0E1013] mt-2.5">
                   Discover your
                   <br />
-                  nearest Motozee.
+                  nearest Motozee
                 </h2>
-                <p className="gsap-reveal-item text-[14px] text-[#5B5F66] leading-[1.55] mt-3.5 max-w-[260px] mx-auto lg:mx-0">
-                  Visit our premium stores in Gurugram, Badshahpur and
-                  Bengaluru.
-                </p>
               </div>
 
               <div className="lg:col-span-9 gsap-card-grid grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-[440px] sm:max-w-none mx-auto w-full">
@@ -728,23 +701,26 @@ export default function App() {
                     whileHover={{ y: -5 }}
                     transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                     onClick={() => navigateRoute(`/stores/${store.id}`)}
-                    className="gsap-card group relative rounded-2xl overflow-hidden aspect-[16/11] text-left bg-[#121417] shadow-[0_12px_30px_rgba(14,16,19,0.1)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400]"
+                    className="gsap-card group relative rounded-2xl overflow-hidden aspect-[16/9] text-left bg-[#121417] shadow-[0_12px_30px_rgba(14,16,19,0.1)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400]"
                   >
                     <img
                       src={store.image}
                       alt={`Motozee ${store.city} ${store.area} store`}
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover group-hover:scale-107 transition-transform duration-600 ease-out"
+                      className="w-full h-full object-cover object-top group-hover:scale-107 transition-transform duration-600 ease-out"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/28 to-transparent" />
 
-                    <div className="absolute inset-x-0 bottom-0 p-5 flex items-end justify-between gap-3">
-                      <div>
-                        <h3 className="font-display text-[19px] font-bold text-white leading-tight">
+                    <div className="absolute inset-x-0 bottom-0 p-4 xl:p-5 flex items-end justify-between gap-2.5">
+                      <div className="min-w-0">
+                        <h3 className="font-display text-[18px] xl:text-[19px] font-bold text-white leading-tight truncate">
                           {store.city}
                         </h3>
-                        <p className="text-[12.5px] text-white/75 mt-0.5">
+                        <p className="text-[12px] xl:text-[12.5px] text-white/85 mt-0.5 truncate">
                           {store.area}
+                        </p>
+                        <p className="text-[11px] text-white/65 mt-0.5 tabular-nums">
+                          9:30 AM – 8:30 PM
                         </p>
                       </div>
                       <span className="w-8 h-8 rounded-full border border-white/45 group-hover:border-[#F5C400] group-hover:bg-[#F5C400] text-white group-hover:text-[#0A0B0D] flex items-center justify-center shrink-0 transition-all duration-200">
@@ -761,20 +737,20 @@ export default function App() {
         {/* ==================== 7. CUSTOMER REVIEWS ==================== */}
         <section
           id="reviews"
-          className="relative bg-[#0D0E10] overflow-hidden py-14 sm:py-16 lg:py-22"
+          className="relative bg-[#F5F5F7] text-[#0E1013] overflow-hidden py-14 sm:py-16 lg:py-20 border-t border-black/8"
         >
           <div className="absolute inset-0 pointer-events-none">
             <img
               src={SCENIC_ROAD_IMAGE}
               alt="Golden hour winding mountain highway"
               referrerPolicy="no-referrer"
-              className="gsap-parallax w-full h-full object-cover object-right"
+              className="gsap-parallax w-full h-full object-cover object-right opacity-30"
             />
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(90deg, #0D0E10 0%, rgba(13,14,16,0.95) 28%, rgba(13,14,16,0.68) 64%, rgba(13,14,16,0.45) 100%)',
+                  'linear-gradient(90deg, #F5F5F7 0%, rgba(245,245,247,0.92) 34%, rgba(245,245,247,0.75) 68%, rgba(245,245,247,0.55) 100%)',
               }}
             />
           </div>
@@ -782,56 +758,96 @@ export default function App() {
           <div className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-6 md:px-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-3 gsap-reveal-group text-center lg:text-left">
-                <p className="gsap-reveal-item text-[11px] font-bold tracking-[0.2em] uppercase text-[#F5C400]">
-                  CUSTOMER REVIEWS
+                <p className="gsap-reveal-item text-[11px] font-bold tracking-[0.18em] uppercase text-[#F5B400]">
+                  GOOGLE REVIEWS · 4.8★
                 </p>
-                <h2 className="gsap-reveal-item font-display text-[32px] sm:text-[42px] font-bold leading-[1.06] tracking-[-0.03em] text-white mt-2.5">
+                <h2 className="gsap-reveal-item font-display text-[28px] sm:text-[34px] lg:text-[38px] font-bold leading-[1.1] tracking-[-0.03em] text-[#0E1013] mt-2.5">
                   Loved by
                   <br />
-                  drivers like you.
+                  drivers like you
                 </h2>
-                <p className="gsap-reveal-item text-[14px] text-white/75 leading-[1.55] mt-3.5 max-w-[240px] mx-auto lg:mx-0">
-                  Real experiences from our customers.
-                </p>
+
+                <div className="mt-6 flex items-center justify-center lg:justify-start gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => scrollReviews('left')}
+                    aria-label="Scroll reviews left"
+                    className="w-10 h-10 rounded-full bg-white hover:bg-[#0E1013] text-[#0E1013] hover:text-white border border-black/10 flex items-center justify-center shadow-xs transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => scrollReviews('right')}
+                    aria-label="Scroll reviews right"
+                    className="w-10 h-10 rounded-full bg-white hover:bg-[#0E1013] text-[#0E1013] hover:text-white border border-black/10 flex items-center justify-center shadow-xs transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
 
-              <div className="lg:col-span-9 gsap-card-grid grid grid-cols-1 md:grid-cols-3 gap-5 max-w-[440px] md:max-w-none mx-auto w-full">
+              <div
+                ref={reviewsScrollRef}
+                className="lg:col-span-9 gsap-card-grid flex gap-5 overflow-x-auto snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
                 {REVIEWS.map((review) => (
                   <motion.article
                     key={review.id}
                     whileHover={{ y: -4 }}
                     transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                    className="gsap-card rounded-2xl bg-[#16181D]/78 backdrop-blur-md border border-white/12 p-6 flex flex-col justify-between min-h-[210px] sm:min-h-[225px]"
+                    className="gsap-card snap-start shrink-0 w-[290px] sm:w-[310px] rounded-2xl bg-white/95 backdrop-blur-md border border-black/[0.08] shadow-[0_14px_35px_rgba(14,16,19,0.07)] p-6 flex flex-col justify-between min-h-[235px]"
                   >
                     <div>
-                      <div
-                        className="flex items-center gap-1"
-                        aria-label={`${review.rating} out of 5 stars`}
-                      >
-                        {Array.from({ length: review.rating }).map((_, idx) => (
-                          <Star
-                            key={idx}
-                            className="w-3.5 h-3.5 fill-[#F5C400] text-[#F5C400]"
+                      <div className="flex items-center justify-between gap-2">
+                        <div
+                          className="flex items-center gap-1"
+                          aria-label={`${review.rating} out of 5 stars`}
+                        >
+                          {Array.from({ length: review.rating }).map((_, idx) => (
+                            <Star
+                              key={idx}
+                              className="w-3.5 h-3.5 fill-[#F5C400] text-[#F5C400]"
+                            />
+                          ))}
+                        </div>
+                        <svg
+                          viewBox="0 0 24 24"
+                          className="w-4 h-4 shrink-0"
+                          aria-label="Google Review"
+                        >
+                          <path
+                            fill="#4285F4"
+                            d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
                           />
-                        ))}
+                          <path
+                            fill="#34A853"
+                            d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                          />
+                          <path
+                            fill="#FBBC05"
+                            d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                          />
+                          <path
+                            fill="#EA4335"
+                            d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                          />
+                        </svg>
                       </div>
-                      <p className="mt-4 text-[14px] text-white/90 leading-[1.6]">
+                      <p className="mt-4 text-[13.5px] text-[#2A2D34] leading-[1.6] line-clamp-4">
                         {review.quote}
                       </p>
                     </div>
 
-                    <div className="mt-6 flex items-center gap-3">
-                      <img
-                        src={review.avatar}
-                        alt={review.name}
-                        referrerPolicy="no-referrer"
-                        className="w-10 h-10 rounded-full object-cover border border-white/20 shrink-0"
-                      />
+                    <div className="mt-5 flex items-center gap-3">
+                      <span className="w-10 h-10 rounded-full bg-[#F5F5F7] border border-black/[0.08] text-[#0E1013] flex items-center justify-center shrink-0">
+                        <User className="w-4 h-4" />
+                      </span>
                       <div className="min-w-0">
-                        <div className="text-[13.5px] font-semibold text-white truncate">
+                        <div className="text-[13.5px] font-semibold text-[#0E1013] truncate">
                           {review.name}
                         </div>
-                        <div className="text-[12px] text-white/55 truncate">
+                        <div className="text-[12px] text-[#5B5F66] truncate">
                           {review.city}
                         </div>
                       </div>
@@ -851,84 +867,96 @@ export default function App() {
           <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-3 gsap-reveal-group text-center lg:text-left">
-                <p className="gsap-reveal-item text-[11px] font-bold tracking-[0.18em] uppercase text-[#C89B00]">
+                <p className="gsap-reveal-item text-[11px] font-bold tracking-[0.18em] uppercase text-[#F5B400]">
                   WATCH MOTOZEE IN ACTION
                 </p>
-                <h2 className="gsap-reveal-item font-display text-[32px] sm:text-[42px] font-bold leading-[1.06] tracking-[-0.03em] text-[#0E1013] mt-2.5">
+                <h2 className="gsap-reveal-item font-display text-[28px] sm:text-[34px] lg:text-[38px] font-bold leading-[1.1] tracking-[-0.03em] text-[#0E1013] mt-2.5">
                   Latest from
                   <br />
-                  Motozee.
+                  Motozee
                 </h2>
-                <p className="gsap-reveal-item text-[14px] text-[#5B5F66] leading-[1.55] mt-3.5 max-w-[250px] mx-auto lg:mx-0">
-                  Tips, stories and behind-the-scenes from our world.
-                </p>
 
-                <div className="gsap-reveal-item mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
-                  <motion.button
+                <div className="gsap-reveal-item mt-6 flex items-center justify-center lg:justify-start gap-3">
+                  <button
                     type="button"
-                    whileHover={{ y: -2 }}
-                    whileTap={{ scale: 0.97 }}
-                    onClick={() => navigateRoute(`/watch/${VIDEOS[0].id}`)}
-                    className="px-4 py-2 rounded-full bg-white hover:bg-[#0E1013] text-[#0E1013] hover:text-white border border-black/10 text-[13px] font-semibold inline-flex items-center gap-2 shadow-xs transition-colors duration-200 cursor-pointer whitespace-nowrap"
+                    aria-label="Filter YouTube videos"
+                    onClick={() =>
+                      setVideoFilter((prev) =>
+                        prev === 'youtube' ? 'all' : 'youtube'
+                      )
+                    }
+                    className={`w-11 h-11 rounded-full inline-flex items-center justify-center shadow-xs transition-all duration-200 cursor-pointer ${
+                      videoFilter === 'youtube'
+                        ? 'bg-[#0E1013] ring-2 ring-[#F5C400]'
+                        : 'bg-white hover:bg-[#0E1013]/5 border border-black/10'
+                    }`}
                   >
                     <YouTubeBadge className="w-5 h-3.5" />
-                    <span>YouTube</span>
-                    <ArrowRight className="w-3.5 h-3.5 opacity-70" />
-                  </motion.button>
+                  </button>
 
-                  <motion.button
+                  <button
                     type="button"
-                    whileHover={{ y: -2 }}
-                    whileTap={{ scale: 0.97 }}
-                    onClick={() => navigateRoute(`/watch/${VIDEOS[2].id}`)}
-                    className="px-4 py-2 rounded-full bg-white hover:bg-[#0E1013] text-[#0E1013] hover:text-white border border-black/10 text-[13px] font-semibold inline-flex items-center gap-2 shadow-xs transition-colors duration-200 cursor-pointer whitespace-nowrap"
+                    aria-label="Filter Instagram reels"
+                    onClick={() =>
+                      setVideoFilter((prev) =>
+                        prev === 'instagram' ? 'all' : 'instagram'
+                      )
+                    }
+                    className={`w-11 h-11 rounded-full inline-flex items-center justify-center shadow-xs transition-all duration-200 cursor-pointer ${
+                      videoFilter === 'instagram'
+                        ? 'bg-[#0E1013] ring-2 ring-[#F5C400]'
+                        : 'bg-white hover:bg-[#0E1013]/5 border border-black/10'
+                    }`}
                   >
-                    <InstagramBadge className="w-4 h-4" />
-                    <span>Instagram</span>
-                    <ArrowRight className="w-3.5 h-3.5 opacity-70" />
-                  </motion.button>
+                    <InstagramBadge className="w-4.5 h-4.5" />
+                  </button>
                 </div>
               </div>
 
               <div className="lg:col-span-9 gsap-card-grid grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-[440px] sm:max-w-none mx-auto w-full">
-                {VIDEOS.map((video) => (
+                {VIDEOS.filter(
+                  (v) => videoFilter === 'all' || v.platform === videoFilter
+                ).map((video) => (
                   <motion.button
                     key={video.id}
                     type="button"
                     whileHover={{ y: -5 }}
                     transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                     onClick={() => navigateRoute(`/watch/${video.id}`)}
-                    className="gsap-card group relative rounded-2xl overflow-hidden aspect-[16/11] text-left bg-[#121417] shadow-[0_12px_28px_rgba(14,16,19,0.1)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400]"
+                    className="gsap-card group rounded-2xl overflow-hidden text-left bg-white border border-black/[0.08] shadow-[0_12px_28px_rgba(14,16,19,0.06)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400] flex flex-col"
                   >
-                    <img
-                      src={video.thumbnail}
-                      alt={video.title}
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover group-hover:scale-107 transition-transform duration-600 ease-out"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/22 to-black/15" />
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#121417]">
+                      <img
+                        src={video.thumbnail}
+                        alt={video.title}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover group-hover:scale-107 transition-transform duration-600 ease-out"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10" />
 
-                    <div className="absolute top-3.5 right-3.5">
-                      {video.platform === 'youtube' ? (
-                        <YouTubeBadge className="w-7 h-5 drop-shadow" />
-                      ) : (
-                        <InstagramBadge className="w-6 h-6 drop-shadow" />
-                      )}
-                    </div>
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <span className="w-11 h-11 rounded-full bg-black/50 group-hover:bg-[#F5C400] backdrop-blur-md border border-white/75 group-hover:border-[#F5C400] text-white group-hover:text-[#0A0B0D] flex items-center justify-center group-hover:scale-110 transition-all duration-250">
+                          <Play className="w-4 h-4 ml-0.5 fill-current" />
+                        </span>
+                      </div>
 
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="w-12 h-12 rounded-full bg-black/45 group-hover:bg-[#F5C400] backdrop-blur-md border border-white/70 group-hover:border-[#F5C400] text-white group-hover:text-[#0A0B0D] flex items-center justify-center group-hover:scale-110 transition-all duration-250">
-                        <Play className="w-4 h-4 ml-0.5 fill-current" />
+                      <span className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md text-[11px] font-semibold text-white tabular-nums">
+                        {video.platform === 'youtube' ? 'YouTube' : 'Reel'} · {video.duration}
                       </span>
                     </div>
 
-                    <div className="absolute inset-x-0 bottom-0 px-4 py-3.5 flex items-end justify-between gap-2">
-                      <span className="text-[13px] font-semibold text-white leading-snug line-clamp-2">
-                        {video.title}
-                      </span>
-                      <span className="text-[12px] font-semibold text-white/85 tabular-nums shrink-0">
-                        {video.duration}
-                      </span>
+                    <div className="p-4 flex-1 flex flex-col justify-between">
+                      <div>
+                        <p className="text-[10.5px] font-bold tracking-[0.14em] uppercase text-[#F5B400]">
+                          {video.platform === 'youtube' ? 'BUYING & BAY GUIDE' : 'BRAND REEL'}
+                        </p>
+                        <h3 className="font-display text-[15px] font-bold text-[#0E1013] leading-snug mt-1 group-hover:text-[#F5B400] transition-colors">
+                          {video.title}
+                        </h3>
+                      </div>
+                      <p className="text-[12.5px] text-[#5B5F66] leading-snug mt-2 line-clamp-2">
+                        {video.description}
+                      </p>
                     </div>
                   </motion.button>
                 ))}
@@ -937,69 +965,40 @@ export default function App() {
           </div>
         </section>
 
-        {/* ==================== 9. WHY MOTOZEE ==================== */}
-        <section
-          id="why-motozee"
-          className="bg-[#F5F5F5] text-[#0E1013] border-t border-black/8 py-14 lg:py-16"
-        >
-          <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-3 gsap-reveal-group text-center lg:text-left">
-                <p className="gsap-reveal-item text-[11px] font-bold tracking-[0.18em] uppercase text-[#C89B00]">
-                  WHY MOTOZEE
-                </p>
-                <h2 className="gsap-reveal-item font-display text-[28px] sm:text-[32px] font-bold leading-[1.12] tracking-[-0.03em] text-[#0E1013] mt-2">
-                  The smarter
-                  <br />
-                  choice for your drive.
-                </h2>
-              </div>
-
-              <div className="lg:col-span-9 gsap-card-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-black/10">
-                {WHY_MOTOZEE.map((pillar, index) => (
-                  <div
-                    key={pillar.id}
-                    className={`gsap-card py-5 lg:py-1 text-center lg:text-left ${
-                      index === 0
-                        ? 'lg:pr-6'
-                        : index === WHY_MOTOZEE.length - 1
-                        ? 'lg:pl-6'
-                        : 'lg:px-6'
-                    }`}
-                  >
-                    <div className="mb-3 flex justify-center lg:justify-start">
-                      {renderWhyIcon(pillar.id)}
-                    </div>
-                    <h3 className="font-display text-[14.5px] font-bold text-[#0E1013]">
-                      {pillar.title}
-                    </h3>
-                    <p className="text-[12.5px] text-[#5B5F66] mt-1 leading-snug max-w-[240px] mx-auto lg:mx-0">
-                      {pillar.description}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* ==================== 9A. CUSTOM FITMENT DESK & FAQS ==================== */}
+        <MotozeeTrustAndFaqSection />
       </>
     );
   };
 
   return (
-    <div ref={rootRef} className="min-h-screen bg-[#0A0B0D] text-white overflow-x-clip">
+    <div ref={rootRef} className="min-h-screen bg-[#FAFAFA] text-[#0E1013] overflow-x-clip">
       <Navbar
         currentRoute={route}
         onNavigateRoute={navigateRoute}
         onNavigateHomeSection={navigateHomeSection}
+        onOpenBooking={() => setBookingModalOpen(true)}
+        onOpenMenu={() => setMenuDrawerOpen(true)}
         scrollProgress={scrollProgress}
+      />
+
+      <SidebarDrawer
+        isOpen={menuDrawerOpen}
+        onClose={() => setMenuDrawerOpen(false)}
+        onNavigateRoute={navigateRoute}
+        onOpenBooking={() => setBookingModalOpen(true)}
+      />
+
+      <BookingModal
+        isOpen={bookingModalOpen}
+        onClose={() => setBookingModalOpen(false)}
       />
 
       <main>{renderPage()}</main>
 
       {/* ==================== 10. FOOTER ==================== */}
-      <footer className="bg-[#0A0B0D] text-white border-t border-white/10 py-8">
-        <div className="max-w-[1280px] mx-auto px-6 md:px-10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <footer className="bg-white text-[#0E1013] border-t border-black/10 py-8">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-6 lg:px-10 flex flex-col md:flex-row items-center justify-between gap-5 lg:gap-6">
           <a
             href="#/"
             onClick={(e) => {
@@ -1008,71 +1007,15 @@ export default function App() {
             }}
             aria-label="Back to home"
           >
-            <MotozeeLogo size="sm" />
+            <MotozeeLogo size="sm" variant="dark" />
           </a>
 
-          <nav
-            aria-label="Footer navigation"
-            className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-[13.5px] text-white/75"
-          >
-            <a
-              href="#/range/tyres"
-              onClick={(e) => {
-                e.preventDefault();
-                navigateRoute('/range/tyres');
-              }}
-              className="hover:text-[#F5C400] transition-colors whitespace-nowrap"
-            >
-              Explore
-            </a>
-            <a
-              href="#/services/wheel-alignment"
-              onClick={(e) => {
-                e.preventDefault();
-                navigateRoute('/services/wheel-alignment');
-              }}
-              className="hover:text-[#F5C400] transition-colors whitespace-nowrap"
-            >
-              Services
-            </a>
-            <a
-              href="#/store-tour"
-              onClick={(e) => {
-                e.preventDefault();
-                navigateRoute('/store-tour');
-              }}
-              className="hover:text-[#F5C400] transition-colors whitespace-nowrap"
-            >
-              Our Stores
-            </a>
-            <a
-              href="#why-motozee"
-              onClick={(e) => {
-                e.preventDefault();
-                navigateHomeSection('why-motozee');
-              }}
-              className="hover:text-[#F5C400] transition-colors whitespace-nowrap"
-            >
-              Why Motozee
-            </a>
-            <a
-              href="#/store-tour"
-              onClick={(e) => {
-                e.preventDefault();
-                navigateRoute('/store-tour');
-              }}
-              className="hover:text-[#F5C400] transition-colors whitespace-nowrap"
-            >
-              About
-            </a>
-          </nav>
-
-          <div className="flex items-center gap-4 text-white/80">
+          <div className="flex items-center gap-4 text-[#4A4E57]">
             <button
               type="button"
               onClick={() => navigateRoute(`/watch/${VIDEOS[2].id}`)}
               aria-label="Watch Motozee on Instagram"
-              className="w-9 h-9 rounded-full hover:bg-white/10 hover:text-[#F5C400] flex items-center justify-center transition-colors cursor-pointer"
+              className="w-9 h-9 rounded-full hover:bg-black/5 hover:text-[#0E1013] flex items-center justify-center transition-colors cursor-pointer"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -1093,7 +1036,7 @@ export default function App() {
               type="button"
               onClick={() => navigateRoute(`/watch/${VIDEOS[0].id}`)}
               aria-label="Watch Motozee on YouTube"
-              className="w-9 h-9 rounded-full hover:bg-white/10 hover:text-[#F5C400] flex items-center justify-center transition-colors cursor-pointer"
+              className="w-9 h-9 rounded-full hover:bg-black/5 hover:text-[#0E1013] flex items-center justify-center transition-colors cursor-pointer"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -1108,7 +1051,7 @@ export default function App() {
               type="button"
               onClick={() => navigateRoute('/store-tour')}
               aria-label="Motozee Store Tour & Flagships"
-              className="w-9 h-9 rounded-full hover:bg-white/10 hover:text-[#F5C400] flex items-center justify-center transition-colors cursor-pointer"
+              className="w-9 h-9 rounded-full hover:bg-black/5 hover:text-[#0E1013] flex items-center justify-center transition-colors cursor-pointer"
             >
               <svg
                 viewBox="0 0 24 24"

@@ -1,18 +1,21 @@
 import React, { useEffect, useState } from 'react';
-import { Menu, Search, X } from 'lucide-react';
+import { Menu, Search } from 'lucide-react';
 import { MotozeeLogo } from './MotozeeLogo';
 
 interface NavbarProps {
   currentRoute: string;
   onNavigateRoute: (route: string) => void;
   onNavigateHomeSection: (sectionId: string) => void;
+  onOpenBooking: () => void;
+  onOpenMenu: () => void;
   scrollProgress: number;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   currentRoute,
   onNavigateRoute,
-  onNavigateHomeSection,
+  onOpenBooking,
+  onOpenMenu,
   scrollProgress,
 }) => {
   const [scrolled, setScrolled] = useState(false);
@@ -26,149 +29,77 @@ export const Navbar: React.FC<NavbarProps> = ({
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const isRouteActive = (key: string) => {
-    if (key === 'explore') return currentRoute.startsWith('/range');
-    if (key === 'services') return currentRoute.startsWith('/services');
-    if (key === 'stores')
-      return (
-        currentRoute.startsWith('/store-tour') ||
-        currentRoute.startsWith('/stores')
-      );
-    return false;
-  };
+  const isOverDarkHero = !scrolled && currentRoute === '/';
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        scrolled || currentRoute !== '/'
-          ? 'bg-[#0A0B0D]/90 backdrop-blur-xl border-b border-white/10 py-3.5'
-          : 'bg-gradient-to-b from-black/70 via-black/30 to-transparent py-5'
+        isOverDarkHero
+          ? 'bg-gradient-to-b from-black/75 via-black/30 to-transparent py-5'
+          : 'bg-white/95 backdrop-blur-xl border-b border-black/10 shadow-[0_4px_20px_rgba(14,16,19,0.05)] py-3.5'
       }`}
     >
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-10 flex items-center justify-between gap-4 md:gap-8">
-        <a
-          href="#/"
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigateRoute('/');
-          }}
-          className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400] rounded-sm"
-          aria-label="Motozee Home"
-        >
-          <MotozeeLogo />
-        </a>
-
-        <nav
-          aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-9"
-        >
-          <a
-            href="#/range/tyres"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigateRoute('/range/tyres');
-            }}
-            className={`relative text-[14px] font-medium transition-colors duration-200 whitespace-nowrap shrink-0 py-1 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400] rounded-sm ${
-              isRouteActive('explore')
-                ? 'text-[#F5C400]'
-                : 'text-white/85 hover:text-white'
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-10 grid grid-cols-3 items-center gap-2">
+        {/* Left: Hamburger Menu */}
+        <div className="justify-self-start">
+          <button
+            type="button"
+            onClick={onOpenMenu}
+            aria-label="Open navigation menu"
+            className={`w-10 h-10 inline-flex items-center justify-center rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400] cursor-pointer ${
+              isOverDarkHero
+                ? 'text-white hover:bg-white/10'
+                : 'text-[#0E1013] hover:bg-black/5'
             }`}
           >
-            Explore
-            <span
-              className={`absolute left-0 bottom-0 h-[1.5px] bg-[#F5C400] transition-all duration-200 ${
-                isRouteActive('explore') ? 'w-full' : 'w-0 group-hover:w-full'
-              }`}
-            />
-          </a>
+            <Menu className="w-5 h-5" strokeWidth={1.8} />
+          </button>
+        </div>
 
+        {/* Center: Motozee Logo */}
+        <div className="justify-self-center">
           <a
-            href="#/services/wheel-alignment"
+            href="#/"
             onClick={(e) => {
               e.preventDefault();
-              onNavigateRoute('/services/wheel-alignment');
+              onNavigateRoute('/');
             }}
-            className={`relative text-[14px] font-medium transition-colors duration-200 whitespace-nowrap shrink-0 py-1 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400] rounded-sm ${
-              isRouteActive('services')
-                ? 'text-[#F5C400]'
-                : 'text-white/85 hover:text-white'
-            }`}
+            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400] rounded-sm inline-flex"
+            aria-label="Motozee Home"
           >
-            Services
-            <span
-              className={`absolute left-0 bottom-0 h-[1.5px] bg-[#F5C400] transition-all duration-200 ${
-                isRouteActive('services') ? 'w-full' : 'w-0 group-hover:w-full'
-              }`}
-            />
+            <MotozeeLogo />
           </a>
+        </div>
 
-          <a
-            href="#/store-tour"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigateRoute('/store-tour');
-            }}
-            className={`relative text-[14px] font-medium transition-colors duration-200 whitespace-nowrap shrink-0 py-1 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400] rounded-sm ${
-              isRouteActive('stores')
-                ? 'text-[#F5C400]'
-                : 'text-white/85 hover:text-white'
-            }`}
-          >
-            Our Stores
-            <span
-              className={`absolute left-0 bottom-0 h-[1.5px] bg-[#F5C400] transition-all duration-200 ${
-                isRouteActive('stores') ? 'w-full' : 'w-0 group-hover:w-full'
-              }`}
-            />
-          </a>
-
-          <a
-            href="#why-motozee"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigateHomeSection('why-motozee');
-            }}
-            className="relative text-[14px] font-medium text-white/85 hover:text-white transition-colors duration-200 whitespace-nowrap shrink-0 py-1 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400] rounded-sm"
-          >
-            Why Motozee
-            <span className="absolute left-0 bottom-0 h-[1.5px] w-0 bg-[#F5C400] transition-all duration-200 group-hover:w-full" />
-          </a>
-        </nav>
-
-        <div className="flex items-center gap-2 shrink-0">
+        {/* Right: Search & Book Now CTA */}
+        <div className="justify-self-end flex items-center gap-1.5 sm:gap-2.5">
           <button
             type="button"
             onClick={() =>
               onNavigateRoute(currentRoute === '/search' ? '/' : '/search')
             }
             aria-label="Search tyres, services, and stores"
-            className={`w-10 h-10 inline-flex items-center justify-center rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400] cursor-pointer ${
+            className={`hidden md:inline-flex w-9 h-9 sm:w-10 sm:h-10 items-center justify-center rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400] cursor-pointer ${
               currentRoute === '/search'
                 ? 'bg-[#F5C400] text-[#0A0B0D]'
-                : 'text-white/90 hover:text-[#F5C400] hover:bg-white/10'
+                : isOverDarkHero
+                ? 'text-white/90 hover:text-[#F5C400] hover:bg-white/10'
+                : 'text-[#0E1013] hover:bg-black/5'
             }`}
           >
             <Search className="w-[18px] h-[18px]" strokeWidth={1.8} />
           </button>
+
           <button
             type="button"
-            onClick={() =>
-              onNavigateRoute(currentRoute === '/menu' ? '/' : '/menu')
-            }
-            aria-label={
-              currentRoute === '/menu' ? 'Close site directory' : 'Open site directory'
-            }
-            className={`w-10 h-10 inline-flex items-center justify-center rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400] cursor-pointer ${
-              currentRoute === '/menu'
-                ? 'bg-[#F5C400] text-[#0A0B0D]'
-                : 'text-white/90 hover:text-[#F5C400] hover:bg-white/10'
+            onClick={onOpenBooking}
+            className={`px-3.5 sm:px-4 py-2 rounded-full text-[12px] sm:text-[13px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
+              isOverDarkHero
+                ? 'bg-[#F5C400] hover:bg-[#E0B200] text-[#0A0B0D]'
+                : 'bg-[#F5C400] hover:bg-[#E0B200] text-[#0A0B0D]'
             }`}
           >
-            {currentRoute === '/menu' ? (
-              <X className="w-[20px] h-[20px]" strokeWidth={2} />
-            ) : (
-              <Menu className="w-[20px] h-[20px]" strokeWidth={1.8} />
-            )}
+            Book Now
           </button>
         </div>
       </div>

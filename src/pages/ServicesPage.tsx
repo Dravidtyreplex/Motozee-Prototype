@@ -30,50 +30,22 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-      className="min-h-screen bg-[#0A0B0D] text-white"
+      className="min-h-screen bg-[#FAFAFA] text-[#0E1013]"
     >
-      {/* Hero Banner */}
-      <section className="relative min-h-[460px] flex items-end pt-28 pb-14 overflow-hidden bg-[#0A0B0D]">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="relative w-full lg:w-[70%] h-full overflow-hidden">
-            <img
-              src={activeService.image}
-              alt={activeService.name}
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover object-left"
-            />
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  'linear-gradient(90deg, rgba(10,11,13,0.45) 0%, rgba(10,11,13,0.58) 54%, rgba(10,11,13,0.95) 75%, #0A0B0D 88%)',
-              }}
-            />
-          </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0A0B0D] via-[#0A0B0D]/35 to-black/55" />
-        </div>
-
-        <div className="relative z-10 max-w-[1280px] mx-auto w-full px-6 md:px-10">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-            <button
-              type="button"
-              onClick={() => onNavigateRoute('/')}
-              className="inline-flex items-center gap-2 text-xs font-semibold text-white/80 hover:text-[#F5C400] transition-colors cursor-pointer"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Back to Home</span>
-            </button>
-
-            <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-full bg-black/55 backdrop-blur-md border border-white/12">
+      {/* Clean Light Mode Split Hero */}
+      <section className="bg-white text-[#0E1013] pt-22 sm:pt-24 pb-10 sm:pb-12 border-b border-black/8">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-10">
+          <div className="flex flex-wrap items-center justify-start gap-4 mb-6 sm:mb-8">
+            <div className="grid grid-cols-2 sm:inline-flex sm:flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-[#F5F5F7] border border-black/[0.07] w-full sm:w-auto">
               {SERVICES.map((s) => (
                 <button
                   key={s.id}
                   type="button"
                   onClick={() => onNavigateRoute(`/services/${s.id}`)}
-                  className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`px-4 sm:px-5 py-2.5 rounded-lg text-[12.5px] sm:text-[13px] font-semibold text-center transition-colors cursor-pointer whitespace-nowrap ${
                     activeService.id === s.id
                       ? 'bg-[#F5C400] text-[#0A0B0D]'
-                      : 'text-white/75 hover:text-white'
+                      : 'text-[#4A4E57] hover:text-[#0E1013]'
                   }`}
                 >
                   {s.name}
@@ -82,58 +54,78 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             </div>
           </div>
 
-          <div className="max-w-2xl">
-            <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#F5C400]">
-              OUR SERVICES · PRECISION CALIBRATION
-            </p>
-            <h1 className="font-display text-[40px] sm:text-[54px] font-bold leading-[1.04] tracking-[-0.03em] mt-2.5">
-              {activeService.name}.
-            </h1>
-            <p className="text-[15px] sm:text-[17px] text-white/78 leading-relaxed mt-4">
-              {activeService.description}
-            </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-6 text-center lg:text-left">
+              <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#F5B400]">
+                OUR SERVICES · PRECISION CALIBRATION
+              </p>
+              <h1 className="font-display text-[32px] sm:text-[42px] lg:text-[46px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0E1013] mt-2.5">
+                {activeService.name}
+              </h1>
+              <p className="text-[15px] sm:text-[16px] text-[#5B5F66] leading-relaxed mt-4 max-w-xl mx-auto lg:mx-0">
+                {activeService.description}
+              </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-6 text-sm">
-              <span className="inline-flex items-center gap-2 text-white/85 tabular-nums">
-                <Clock className="w-4 h-4 text-[#F5C400]" />
-                Duration: <strong className="text-white">{activeService.duration}</strong>
-              </span>
-              <span className="text-white/30" aria-hidden="true">|</span>
-              <span className="text-white/85 tabular-nums">
-                Standard Pricing:{' '}
-                <strong className="text-[#F5C400]">{activeService.price}</strong>
-              </span>
-              <button
-                type="button"
-                onClick={scrollToBooking}
-                className="px-5 py-2.5 rounded-full bg-[#F5C400] hover:bg-[#E0B200] text-[#0A0B0D] text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-              >
-                <span>Reserve This Service</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+              <div className="mt-6 flex justify-center lg:justify-start">
+                <div className="inline-flex items-center divide-x divide-black/10 rounded-xl bg-[#F8F9FA] border border-black/[0.07]">
+                  <span className="px-4 py-2.5 inline-flex items-center gap-2 text-xs font-semibold text-[#0E1013] tabular-nums">
+                    <Clock className="w-3.5 h-3.5 text-[#F5B400]" />
+                    <span>{activeService.duration}</span>
+                  </span>
+                  <span className="px-4 py-2.5 inline-flex items-center gap-2 text-xs tabular-nums">
+                    <span className="font-medium text-[#5B5F66]">Starting from</span>
+                    <strong className="font-bold text-[#0E1013] text-sm">
+                      {activeService.price}
+                    </strong>
+                  </span>
+                </div>
+              </div>
+
+              <div className="mt-6 flex justify-center lg:justify-start">
+                <button
+                  type="button"
+                  onClick={scrollToBooking}
+                  className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#F5C400] hover:bg-[#E0B200] text-[#0A0B0D] text-[13.5px] font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                >
+                  <span>Reserve This Service</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="rounded-2xl overflow-hidden border border-black/[0.08] shadow-[0_18px_45px_rgba(14,16,19,0.08)] aspect-[16/10] bg-[#EAEAEA]">
+                <img
+                  key={activeService.id}
+                  src={activeService.image}
+                  alt={activeService.name}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-[12%_center]"
+                />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* 3-Step Precision Workflow */}
-      <section className="bg-[#F5F5F5] text-[#0E1013] py-16 lg:py-20">
-        <div className="max-w-[1280px] mx-auto px-6 md:px-10">
+      <section className="bg-[#FAFAFA] text-[#0E1013] py-14 lg:py-18">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-            <div className="lg:col-span-4">
-              <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#C89B00]">
+            <div className="lg:col-span-4 text-center lg:text-left">
+              <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#F5B400]">
                 THE PROCESS
               </p>
-              <h2 className="font-display text-[32px] sm:text-[38px] font-bold leading-[1.08] tracking-[-0.03em] mt-2">
-                Precision in every step.
+              <h2 className="font-display text-[28px] sm:text-[34px] lg:text-[38px] font-bold leading-[1.1] tracking-[-0.03em] mt-2">
+                Precision in every step
               </h2>
-              <ul className="mt-6 space-y-3">
+              <ul className="mt-6 space-y-3 inline-block text-left">
                 {activeService.includes.map((point) => (
                   <li
                     key={point}
                     className="flex items-start gap-2.5 text-sm text-[#2A2D34]"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-[#C89B00] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#F5B400] shrink-0 mt-0.5" />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -144,12 +136,12 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               {activeService.workflow.map((w) => (
                 <div
                   key={w.step}
-                  className="rounded-2xl bg-white border border-black/[0.06] p-6"
+                  className="rounded-2xl bg-white border border-black/[0.08] shadow-[0_10px_28px_rgba(14,16,19,0.04)] p-6"
                 >
-                  <span className="font-display text-2xl font-bold text-[#C89B00] tabular-nums">
-                    {w.step}.
+                  <span className="inline-flex w-9 h-9 rounded-xl bg-[#FFFBEB] border border-[#F5C400]/50 items-center justify-center font-display text-sm font-bold text-[#0E1013] tabular-nums">
+                    {w.step}
                   </span>
-                  <h3 className="font-display text-lg font-bold text-[#0E1013] mt-3">
+                  <h3 className="font-display text-lg font-bold text-[#0E1013] mt-4">
                     {w.title}
                   </h3>
                   <p className="text-sm text-[#5B5F66] mt-2 leading-relaxed">
@@ -162,7 +154,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
 
           {/* Inside the Workshop Visual Strip */}
           <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="rounded-2xl overflow-hidden aspect-[16/10] bg-[#121417] relative">
+            <div className="rounded-2xl overflow-hidden aspect-[16/10] bg-[#121417] relative shadow-sm">
               <img
                 src={STORE_SERVICE_BAYS_IMAGE}
                 alt="Motozee 6-bay precision service workshop"
@@ -174,7 +166,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 Six-Bay Climate-Controlled Workshop
               </span>
             </div>
-            <div className="rounded-2xl overflow-hidden aspect-[16/10] bg-[#121417] relative">
+            <div className="rounded-2xl overflow-hidden aspect-[16/10] bg-[#121417] relative shadow-sm">
               <img
                 src={VIDEO_SERVICE_BAY_IMAGE}
                 alt="Live 3D wheel alignment telemetry display"
@@ -193,7 +185,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
       <InlineBookingSection
         id="service-booking"
         preselectService={activeService.name}
-        heading={`Schedule ${activeService.name} today.`}
+        heading={`Schedule ${activeService.name} today`}
       />
     </motion.div>
   );
